@@ -11,6 +11,11 @@ class GrocerryViewModal(private val repository: GrocerryRepository) : ViewModel(
         repository.insert(item)
     }
 
+    // In coroutines thread update item in update function.
+    fun update(item: GrocerryItems) = GlobalScope.launch {
+        repository.update(item)
+    }
+
     // In coroutines thread delete item in delete function.
     fun delete(item: GrocerryItems) = GlobalScope.launch {
         repository.delete(item)

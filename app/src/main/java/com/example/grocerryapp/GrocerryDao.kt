@@ -6,7 +6,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.*
+import androidx.room.Update
 
 //pit thamai
 
@@ -15,6 +15,9 @@ interface GrocerryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(item: GrocerryItems)
+
+    @Update
+    suspend fun update(item: GrocerryItems)
 
     @Delete
     suspend fun delete(item: GrocerryItems)

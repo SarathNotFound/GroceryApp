@@ -26,6 +26,7 @@ class GrocerryRVAdapter
 
     interface GrocerryItemClickInterface{
         fun onItemClick(grocerryItems: GrocerryItems)
+        fun onItemClickForEdit(grocerryItems: GrocerryItems)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GrocerryViewHolder {
@@ -40,12 +41,15 @@ class GrocerryRVAdapter
 
     override fun onBindViewHolder(holder: GrocerryViewHolder, position: Int) {
         holder.nameTV.text = list.get(position).itemName
-        holder.quantityTV.text = list.get(position).itemName.toString()
-        holder.rateTV.text = "Rs. " + list.get(position).itemName.toString()
+        holder.quantityTV.text = list.get(position).itemQuantity.toString()
+        holder.rateTV.text = "Rs. " + list.get(position).itemPrice.toString()
         val itemTotal : Int = list.get(position).itemPrice * list.get(position).itemQuantity
         holder.amountTV.text = "Rs. " + itemTotal.toString()
         holder.deleteTV.setOnClickListener{
             grocerryItemClickInterface.onItemClick((list.get(position)))
+        }
+        holder.itemView.setOnClickListener{
+            grocerryItemClickInterface.onItemClickForEdit((list.get(position)))
         }
 
     }

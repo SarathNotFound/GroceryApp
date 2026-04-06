@@ -11,6 +11,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/idRVItems"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
         tools:listitem="@layout/grocerry_rv_item"/>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -24,6 +26,18 @@
         app:tint="@color/white"
         app:backgroundTint="@color/blue_shade_2"
         android:layout_alignParentRight="true" />
+
+    <TextView
+        android:id="@+id/idTVTotalAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="20dp"
+        android:text="Total: Rs. 0"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/black" />
 
 
 
